@@ -1,0 +1,2123 @@
+/* MAILIFYY — METALLIC MINIMALIST THEME
+   Import this file AFTER index.css.
+   Keeps existing React components and class names; changes presentation only.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #eeece5;
+  --surface: #f8f7f1;
+  --sidebar: #f2f0e8;
+  --border: #d8d2c2;
+  --input-bg: #fbfaf5;
+  --white: #29271f;
+  --muted: #817b6d;
+  --gold: #aa8745;
+  --gold-light: #c6a96b;
+  --gold-dark: #81652f;
+  --green: #75866c;
+  --ink: #29271f;
+  --shadow: 0 12px 34px rgba(71, 61, 39, .08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(255,255,255,.88), transparent 42%),
+    #eeece5;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  color: #29271f;
+  background: #e6d5aa;
+}
+
+/* Main application frame */
+.app-layout {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  width: 252px;
+  min-width: 252px;
+  height: 100vh;
+  padding: 25px 17px 18px;
+  background: rgba(245, 243, 235, .96);
+  border-right: 1px solid #d9d4c7;
+  box-shadow: 5px 0 22px rgba(66, 56, 36, .035);
+  z-index: 20;
+}
+
+.sidebar-brand {
+  height: 78px;
+  margin: 0 0 28px;
+  padding: 6px 8px;
+  justify-content: flex-start;
+  background: transparent;
+}
+
+.sidebar-brand-logo {
+  width: 100%;
+  max-width: 205px;
+  height: 66px;
+  object-position: left center;
+}
+
+.sidebar-logo {
+  padding: 0 8px 32px;
+}
+
+.logo-icon {
+  background: linear-gradient(145deg, #d9c18d, #a78343);
+  color: #fffdf7;
+  border-radius: 11px;
+  box-shadow: 0 5px 13px rgba(157, 122, 55, .18);
+}
+
+.sidebar-logo h2 {
+  color: #373226;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 1.2px;
+}
+
+.sidebar-logo span,
+.eyebrow,
+.sidebar-label {
+  color: #9a7b43;
+}
+
+.sidebar-label {
+  margin: 0 10px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.sidebar-item,
+a.sidebar-item {
+  min-height: 42px;
+  margin-bottom: 5px;
+  padding: 10px 12px;
+  gap: 12px;
+  color: #777365;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.sidebar-item:hover,
+a.sidebar-item:hover {
+  color: #554323;
+  background: #eae5d8;
+  border-color: #e1d8c4;
+  transform: none;
+}
+
+.sidebar-item.active,
+a.sidebar-item.active {
+  color: #514124;
+  background: linear-gradient(110deg, #eee5ce, #e7dcc0);
+  border: 1px solid #d5c49d;
+  border-left: 1px solid #c0a46b;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+  font-weight: 700;
+}
+
+.sidebar-item.active svg,
+a.sidebar-item.active svg {
+  color: #94733a;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.user-profile {
+  border-top: 1px solid #ddd7c9;
+  padding-top: 17px;
+}
+
+.user-avatar {
+  color: #fffdf7;
+  background: linear-gradient(145deg, #cbb47e, #9c7a3e);
+  box-shadow: 0 3px 10px rgba(140, 108, 52, .16);
+}
+
+/* Top bar */
+.main-content {
+  min-width: 0;
+  background: transparent;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  min-height: 76px;
+  padding: 0 36px;
+  background: rgba(247, 246, 240, .88);
+  border-bottom: 1px solid #ddd8ca;
+  backdrop-filter: blur(16px);
+}
+
+.navbar-title span {
+  color: #9b927f;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+
+.navbar-title h3 {
+  color: #373329;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.navbar-actions {
+  gap: 13px;
+}
+
+.search-box,
+.inbox-search,
+.sent-search,
+.drafts-search {
+  background: #fbfaf6;
+  border: 1px solid #ded8ca;
+  border-radius: 8px;
+  color: #8c8575;
+  box-shadow: inset 0 1px 2px rgba(65, 55, 35, .025);
+}
+
+.search-box:focus-within,
+.inbox-search:focus-within,
+.sent-search:focus-within,
+.drafts-search:focus-within {
+  border-color: #b89b61;
+  box-shadow: 0 0 0 3px rgba(184, 155, 97, .12);
+}
+
+.search-box input,
+.inbox-search input,
+.sent-search input,
+.drafts-search input {
+  color: #39362e;
+}
+
+.search-box input::placeholder,
+.inbox-search input::placeholder,
+.sent-search input::placeholder,
+.drafts-search input::placeholder {
+  color: #a49d8e;
+}
+
+.search-box kbd {
+  color: #9d9687;
+  background: #f0eee7;
+  border: 1px solid #e0dbcf;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  color: #817967;
+  border-radius: 8px;
+}
+
+.icon-button:hover {
+  color: #8b6c35;
+  background: #eee8d9;
+}
+
+.notification-dot {
+  background: #b18d4d;
+  box-shadow: 0 0 0 2px #f7f5ee;
+}
+
+.ai-status {
+  color: #6f795d;
+  background: #edf0e5;
+  border: 1px solid #d7ddc9;
+  border-radius: 6px;
+}
+
+/* Page canvas and headings */
+.page-content {
+  width: 100%;
+  max-width: 1660px;
+  padding: 30px 36px 42px;
+  margin: 0 auto;
+}
+
+.page-header,
+.welcome-section,
+.compose-header,
+.inbox-header,
+.sent-header,
+.drafts-header,
+.contacts-header {
+  margin-bottom: 25px;
+}
+
+.page-header h1,
+.welcome-section h1,
+.compose-header h1,
+.inbox-header h1,
+.sent-header h1,
+.drafts-header h1,
+.contacts-header h1,
+.drafts-page h1,
+.contacts-page h1 {
+  color: #343126;
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -.35px;
+}
+
+.welcome-section h1 span {
+  color: #9b7a40;
+}
+
+.welcome-description,
+.page-subtitle {
+  color: #898373;
+}
+
+/* Metallic buttons */
+.primary-btn,
+.compose-button,
+.ai-button,
+.add-contact-btn,
+.drafts-header button,
+.contacts-header button,
+.drafts-empty button,
+.contacts-empty button,
+.settings-page .primary-btn {
+  min-height: 42px;
+  padding: 10px 17px;
+  color: #fffdf7;
+  background: linear-gradient(135deg, #c5a76a 0%, #9e7b3d 100%);
+  border: 1px solid #b4955a;
+  border-radius: 7px;
+  box-shadow: 0 4px 11px rgba(142, 111, 55, .15), inset 0 1px 0 rgba(255,255,255,.3);
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.primary-btn:hover,
+.compose-button:hover,
+.ai-button:hover,
+.add-contact-btn:hover,
+.drafts-header button:hover,
+.contacts-header button:hover,
+.drafts-empty button:hover,
+.contacts-empty button:hover,
+.settings-page .primary-btn:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #d0b47a, #a98749);
+  box-shadow: 0 7px 17px rgba(142, 111, 55, .2);
+  transform: translateY(-1px);
+}
+
+/* Dashboard metrics */
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stat-card {
+  position: relative;
+  min-width: 0;
+  min-height: 142px;
+  padding: 18px 19px 24px;
+  overflow: hidden;
+  color: #353126;
+  background: linear-gradient(145deg, #fbfaf5, #f2f0e7);
+  border: 1px solid #d8d1c0;
+  border-radius: 11px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.stat-card::after {
+  opacity: .62;
+}
+
+.stat-top {
+  margin-bottom: 13px;
+}
+
+.stat-icon,
+.contact-stat-icon {
+  width: 36px;
+  height: 36px;
+  color: #9c7a3d;
+  background: #eee7d7;
+  border: 1px solid #e0d4b9;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.stat-arrow {
+  color: #a49a84;
+}
+
+.stat-card > p {
+  color: #898271;
+  font-size: 12px;
+}
+
+.stat-bottom h2 {
+  color: #302d25;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.stat-bottom span {
+  color: #78856c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Welcome and dashboard panels */
+.welcome-section {
+  position: relative;
+  min-height: 155px;
+  padding: 26px 28px;
+  overflow: hidden;
+  background: linear-gradient(115deg, #f8f6ed, #eee8d9);
+  border: 1px solid #d4c7a9;
+  border-radius: 12px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+.welcome-section::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -65px;
+  width: 240px;
+  height: 170px;
+  border: 1px solid rgba(173, 145, 88, .16);
+  border-radius: 50%;
+  box-shadow: 0 0 0 9px rgba(173,145,88,.035), 0 0 0 19px rgba(173,145,88,.025);
+  pointer-events: none;
+}
+
+.welcome-section h1 {
+  position: relative;
+  z-index: 1;
+  font-size: 30px;
+}
+
+.welcome-section p {
+  color: #8a826f;
+}
+
+.dashboard-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, .85fr);
+  gap: 17px;
+  margin-top: 18px;
+}
+
+.ai-card,
+.activity-card,
+.settings-page .settings-card,
+.compose-layout > div:first-child,
+.email-editor,
+.compose-layout > div:last-child,
+.recipient-assistant,
+.inbox-container,
+.email-detail,
+.sent-container,
+.sent-detail,
+.contact-stat-card,
+.contact-card,
+.draft-card {
+  color: #39362d;
+  background: #f8f7f1;
+  border: 1px solid #dcd6c8;
+  border-radius: 11px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.75);
+}
+
+.ai-card,
+.activity-card {
+  padding: 22px;
+}
+
+.ai-card h2,
+.section-heading h3,
+.settings-page .settings-card h2,
+.editor-heading h3 {
+  color: #373329;
+}
+
+.ai-card > p:not(.eyebrow),
+.empty-activity p,
+.section-heading span {
+  color: #898373;
+}
+
+.ai-card-icon {
+  color: #a98749;
+}
+
+.empty-activity {
+  color: #a29a89;
+}
+
+.empty-activity h4 {
+  color: #514b3d;
+}
+
+/* Compose page */
+.compose-layout {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+}
+
+.compose-layout > div:first-child,
+.email-editor {
+  padding: 24px;
+}
+
+.compose-layout > div:last-child,
+.recipient-assistant {
+  padding: 21px;
+}
+
+.editor-heading {
+  border-bottom-color: #e2ddcf;
+  color: #9d7b41;
+}
+
+.editor-heading h3,
+.compose-layout > div:last-child h3,
+.compose-layout > div:last-child h4 {
+  color: #38342a;
+}
+
+.editor-heading span,
+.compose-layout > div:last-child p {
+  color: #898373;
+}
+
+.recipient-row,
+.subject-row {
+  border-bottom-color: #e4dfd3;
+}
+
+.recipient-row > label,
+.subject-row > label {
+  color: #817a6b;
+}
+
+.compose-page input {
+  color: #38342a;
+}
+
+.compose-page input::placeholder {
+  color: #aaa393;
+}
+
+.recipient-tag {
+  color: #846735;
+  background: #f0eadb;
+  border: 1px solid #e2d6bd;
+}
+
+.recipient-options button {
+  color: #967541;
+}
+
+.compose-page textarea,
+.email-message {
+  color: #39362e;
+  background: #fcfbf7;
+  border: 1px solid #ded8ca;
+  border-radius: 8px;
+}
+
+.compose-page textarea::placeholder,
+.email-message::placeholder {
+  color: #a49d8e;
+}
+
+.compose-page textarea:focus,
+.email-message:focus {
+  border-color: #b99a5f;
+  box-shadow: 0 0 0 3px rgba(185,154,95,.11);
+}
+
+.compose-layout > div:first-child button:not(.recipient-options button):not(.recipient-tag button) {
+  color: #786038;
+  background: #f0eadb;
+  border: 1px solid #e0d4bb;
+  border-radius: 6px;
+}
+
+.compose-layout > div:first-child .send-button,
+.compose-layout > div:first-child button:last-of-type {
+  color: #fffdf7;
+  background: linear-gradient(135deg, #c5a76a, #9e7b3d);
+  border-color: #b4955a;
+}
+
+/* Inbox, sent and drafts */
+.inbox-count,
+.sent-count {
+  color: #9b7940;
+  background: #f8f7f1;
+  border: 1px solid #dcd6c8;
+  border-radius: 8px;
+}
+
+.inbox-count h3,
+.sent-count h3 {
+  color: #373329;
+}
+
+.inbox-count span,
+.sent-count span {
+  color: #898373;
+}
+
+.inbox-toolbar,
+.sent-toolbar {
+  border-bottom-color: #e2ddcf;
+}
+
+.inbox-toolbar-left button,
+.detail-toolbar button,
+.detail-actions button,
+.sent-actions button {
+  color: #817a6b;
+}
+
+.inbox-toolbar-left button:hover,
+.detail-toolbar button:hover,
+.detail-actions button:hover,
+.sent-actions button:hover {
+  color: #9b7940;
+}
+
+.inbox-filters {
+  border-bottom-color: #e2ddcf;
+}
+
+.inbox-filters button {
+  color: #898373;
+}
+
+.inbox-filters button.selected {
+  color: #92713a;
+  border-bottom-color: #b99a5f;
+}
+
+.inbox-filters button span {
+  color: #856938;
+  background: #eee7d7;
+}
+
+.email-row,
+.sent-row {
+  border-bottom-color: #e8e3d8;
+}
+
+.email-row:hover,
+.sent-row:hover {
+  background: #f2efe6;
+}
+
+.email-row.unread {
+  background: #f1eddf;
+}
+
+.email-sender,
+.email-subject strong,
+.sent-info h4 {
+  color: #403b30;
+}
+
+.email-subject span,
+.sent-info p {
+  color: #817a6b;
+}
+
+.email-time,
+.inbox-footer,
+.sent-footer {
+  color: #999180;
+}
+
+.star-button {
+  color: #aaa18e;
+}
+
+.star-button.starred {
+  color: #b18d4d;
+}
+
+.email-delete {
+  color: #a69c89;
+}
+
+.email-delete:hover,
+.delete-action,
+.sent-actions .delete-action:hover {
+  color: #b46d5d;
+}
+
+.inbox-empty,
+.sent-empty {
+  color: #9d9687;
+}
+
+.inbox-empty h3 {
+  color: #514b3d;
+}
+
+.drafts-search {
+  color: #898373;
+}
+
+.draft-card {
+  padding: 19px;
+}
+
+.draft-card:hover,
+.contact-card:hover {
+  border-color: #c5aa73;
+  transform: translateY(-1px);
+}
+
+.draft-icon {
+  color: #92713a;
+  background: #f0eadb;
+  border: 1px solid #e2d6bd;
+}
+
+.draft-details h3 {
+  color: #39352b;
+}
+
+.draft-details p {
+  color: #92713a;
+}
+
+.draft-message,
+.draft-date {
+  color: #898373;
+}
+
+.draft-edit-btn {
+  color: #846735;
+  background: #f0eadb;
+  border: 1px solid #e0d4bb;
+}
+
+.draft-delete-btn {
+  color: #8c8576;
+  border: 1px solid #ddd7ca;
+}
+
+.drafts-empty,
+.contacts-empty {
+  background: #f8f7f1;
+  border-color: #d8d1c2;
+}
+
+.drafts-empty h3,
+.contacts-empty h3 {
+  color: #39352b;
+}
+
+.drafts-empty p,
+.contacts-empty p {
+  color: #898373;
+}
+
+/* Contacts and settings */
+.contact-stat-card {
+  padding: 18px;
+}
+
+.contact-stat-card span {
+  color: #898373;
+}
+
+.contact-stat-card h2 {
+  color: #39352b;
+}
+
+.contacts-page input,
+.settings-page .form-group input,
+.settings-page .form-group textarea,
+.settings-page .form-group select {
+  color: #39362e;
+  background: #fcfbf7;
+  border: 1px solid #ded8ca;
+  border-radius: 7px;
+}
+
+.contacts-page input:focus,
+.settings-page .form-group input:focus,
+.settings-page .form-group textarea:focus,
+.settings-page .form-group select:focus {
+  border-color: #b99a5f;
+  box-shadow: 0 0 0 3px rgba(185,154,95,.11);
+}
+
+.settings-page .settings-card h2 {
+  border-bottom-color: #e2ddcf;
+}
+
+.settings-page .form-group label,
+.settings-page .settings-row p {
+  color: #898373;
+}
+
+.settings-page .settings-row {
+  border-bottom-color: #e2ddcf;
+}
+
+.settings-page .settings-row h4 {
+  color: #39352b;
+}
+
+.settings-page .form-group select option {
+  color: #39352b;
+  background: #fbfaf5;
+}
+
+.settings-page .status-success {
+  color: #647650;
+  background: #edf1e7;
+  border-color: #d6dfca;
+}
+
+.app-footer {
+  border-top-color: #ddd7c9;
+}
+
+/* Authentication screens — same warm metallic identity */
+.auth-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 35px 18px;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.95), transparent 38%),
+    radial-gradient(ellipse at 90% 85%, rgba(205,185,140,.24), transparent 40%),
+    #eeece5;
+}
+
+.auth-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .45;
+  background-image:
+    linear-gradient(rgba(160,139,99,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160,139,99,.045) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.auth-card {
+  max-width: 450px;
+  padding: 38px;
+  color: #39352b;
+  background: rgba(250,249,244,.94);
+  border: 1px solid #d8cfbb;
+  border-radius: 13px;
+  box-shadow: 0 24px 70px rgba(75,63,39,.13), inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter: blur(14px);
+}
+
+.auth-heading h1 {
+  color: #39352b;
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+}
+
+.auth-heading p,
+.auth-footer {
+  color: #898373;
+}
+
+.auth-eyebrow {
+  color: #9b7940;
+  letter-spacing: 2px;
+}
+
+.auth-input {
+  background: #fcfbf7;
+  border: 1px solid #ded8ca;
+  border-radius: 7px;
+}
+
+.auth-input input {
+  color: #39362e;
+}
+
+.auth-input:focus-within {
+  border-color: #b99a5f;
+  box-shadow: 0 0 0 3px rgba(185,154,95,.11);
+}
+
+.auth-submit {
+  color: #fffdf7;
+  background: linear-gradient(135deg, #c5a76a, #9e7b3d);
+  border: 1px solid #b4955a;
+  border-radius: 7px;
+  box-shadow: 0 5px 14px rgba(142,111,55,.18);
+}
+
+.auth-submit:hover {
+  background: linear-gradient(135deg, #d0b47a, #a98749);
+  transform: translateY(-1px);
+}
+
+.auth-divider {
+  color: #99917f;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  background: linear-gradient(90deg, transparent, #d8c9a8, transparent);
+}
+
+.google-auth-button {
+  color: #514b3d;
+  background: #fbfaf6;
+  border: 1px solid #ded8ca;
+  border-radius: 7px;
+}
+
+.google-auth-button:hover {
+  color: #846735;
+  border-color: #b99a5f;
+  background: #f4f0e5;
+}
+
+.auth-footer a {
+  color: #92713a;
+}
+
+/* Shared focus and scroll treatment */
+:focus-visible {
+  outline: 2px solid rgba(170,135,69,.65);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c9bea5 #efede6;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #efede6;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #c9bea5;
+  border: 2px solid #efede6;
+  border-radius: 10px;
+}
+
+/* Responsive layout */
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 225px;
+    min-width: 225px;
+  }
+
+  .page-content {
+    padding: 26px 24px 34px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+  }
+
+  .compose-layout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+}
+
+@media (max-width: 850px) {
+  .dashboard-grid,
+  .compose-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .navbar {
+    padding: 0 22px;
+  }
+}
+
+@media (max-width: 750px) {
+  .sidebar {
+    position: relative;
+    width: 72px;
+    min-width: 72px;
+    height: auto;
+    min-height: 100vh;
+    padding: 16px 8px;
+  }
+
+  .sidebar-brand {
+    height: 58px;
+    margin-bottom: 20px;
+    padding: 3px;
+    justify-content: center;
+  }
+
+  .sidebar-brand-logo {
+    height: 50px;
+    object-position: center;
+  }
+
+  .sidebar-logo > div:last-child,
+  .sidebar-label,
+  .sidebar-item span,
+  .sidebar-bottom .user-profile > div:last-of-type,
+  .user-profile > svg {
+    display: none;
+  }
+
+  .sidebar-item,
+  a.sidebar-item {
+    justify-content: center;
+    padding: 11px 5px;
+  }
+
+  .user-profile {
+    justify-content: center;
+    padding: 15px 0 0;
+  }
+
+  .navbar {
+    min-height: 68px;
+    padding: 0 15px;
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .page-content {
+    padding: 22px 16px 30px;
+  }
+
+  .welcome-section {
+    min-height: 140px;
+    padding: 22px 19px;
+  }
+
+  .welcome-section h1 {
+    font-size: 25px;
+  }
+
+  .dashboard-grid,
+  .contacts-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header,
+  .welcome-section,
+  .compose-header,
+  .inbox-header,
+  .sent-header,
+  .drafts-header,
+  .contacts-header {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .sidebar {
+    width: 60px;
+    min-width: 60px;
+    padding: 12px 5px;
+  }
+
+  .sidebar-brand {
+    height: 48px;
+  }
+
+  .sidebar-brand-logo {
+    height: 42px;
+  }
+
+  .navbar {
+    padding: 0 11px;
+  }
+
+  .navbar-title h3 {
+    font-size: 15px;
+  }
+
+  .navbar-actions {
+    gap: 6px;
+  }
+
+  .page-content {
+    padding: 18px 12px 25px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header h1,
+  .welcome-section h1,
+  .compose-header h1,
+  .inbox-header h1,
+  .sent-header h1,
+  .drafts-header h1,
+  .contacts-header h1 {
+    font-size: 24px;
+  }
+
+  .auth-card {
+    padding: 27px 20px;
+  }
+
+  .compose-layout > div:first-child,
+  .email-editor {
+    padding: 18px;
+  }
+
+  .email-row {
+    gap: 9px;
+    padding: 14px 12px;
+  }
+
+  .email-sender {
+    width: 105px;
+    min-width: 105px;
+  }
+
+  .email-time {
+    display: none;
+  }
+
+  .inbox-toolbar {
+    flex-wrap: wrap;
+  }
+}
+/* Global Font Size Improvements */
+
+html {
+  font-size: 17px;
+}
+
+body {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Headings */
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+/* Paragraphs */
+p {
+  font-size: 1.05rem;
+}
+
+/* Buttons */
+button {
+  font-size: 1rem;
+}
+
+/* Input Fields */
+input,
+textarea,
+select {
+  font-size: 1rem;
+}
+
+/* Labels */
+label {
+  font-size: 0.95rem;
+}
+/* =========================================
+   MAILIFYY LOGIN — DARK THEME PROTECTION
+========================================= */
+
+.mailify-login-page {
+  color: #f5f1e8;
+  background: #080b12;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.mailify-login-page h1,
+.mailify-login-page h2,
+.mailify-login-page p,
+.mailify-login-page label {
+  color: inherit;
+}
+
+.mailify-login-page input,
+.mailify-login-page button {
+  font-family: inherit;
+}
+
+.mailify-login-page h1 {
+  font-size: 2.5rem;
+}
+
+.mailify-login-page p {
+  font-size: 1rem;
+}
+
+/* =========================================
+   MAILIFYY CINEMATIC DOOR OPENING ANIMATION
+========================================= */
+
+.login-door-transition {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999999 !important;
+  overflow: hidden !important;
+  display: flex;
+  pointer-events: none;
+  background: #080b12;
+  animation: doorOverlay 1.6s ease forwards;
+}
+
+/* Left and right doors */
+
+.login-door-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    #080b12,
+    #111827,
+    #080b12
+  );
+  border: 1px solid rgba(212, 175, 100, 0.35);
+  box-shadow: 0 0 35px rgba(212, 175, 100, 0.15);
+}
+
+.login-door-left {
+  left: 0;
+  transform-origin: left center;
+  animation: leftDoorOpen 1.6s cubic-bezier(.77, 0, .18, 1) forwards;
+}
+
+.login-door-right {
+  right: 0;
+  transform-origin: right center;
+  animation: rightDoorOpen 1.6s cubic-bezier(.77, 0, .18, 1) forwards;
+}
+
+/* Golden light */
+
+.login-door-light {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: #e8c77b;
+  box-shadow:
+    0 0 20px #e8c77b,
+    0 0 60px #d6a94f,
+    0 0 120px rgba(214, 169, 79, 0.7);
+  animation: doorLight 1.6s ease forwards;
+}
+
+/* Welcome message */
+
+.login-transition-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: #f5f1e8;
+  text-align: center;
+  z-index: 5;
+  animation: welcomeMessage 1.6s ease forwards;
+}
+
+.login-transition-message svg {
+  color: #e8c77b;
+  filter: drop-shadow(0 0 12px rgba(232, 199, 123, 0.7));
+}
+
+.login-transition-message h2 {
+  color: #f5f1e8 !important;
+  font-size: 32px !important;
+  letter-spacing: 1px;
+}
+
+.login-transition-message p {
+  color: #d0c5ad !important;
+  font-size: 15px !important;
+}
+
+/* Animations */
+
+@keyframes leftDoorOpen {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes rightDoorOpen {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes doorLight {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(0.2);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(1);
+  }
+}
+
+@keyframes welcomeMessage {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes doorOverlay {
+  0%, 75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Login card disappears during transition */
+
+.mailify-login-page.door-opening .mailify-login-card {
+  animation: loginCardExit 0.4s ease forwards;
+}
+
+@keyframes loginCardExit {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+/* =========================================
+   MAILIFYY — LOGIN TRANSITION FIX
+========================================= */
+
+.mailify-login-page {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Login card exit */
+
+.mailify-login-page.door-opening .mailify-login-card {
+  animation: loginCardExit 0.4s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes loginCardExit {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* Transition overlay */
+
+.login-door-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background: #080b12;
+  animation: doorOverlay 1.6s ease forwards;
+}
+
+/* Door panels */
+
+.login-door-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    145deg,
+    #080b12,
+    #172033,
+    #080b12
+  );
+  border: 1px solid rgba(232, 199, 123, 0.4);
+  box-shadow: 0 0 35px rgba(232, 199, 123, 0.2);
+}
+
+.login-door-left {
+  left: 0;
+  animation: leftDoorOpen 1.6s cubic-bezier(.77, 0, .18, 1) forwards;
+}
+
+.login-door-right {
+  right: 0;
+  animation: rightDoorOpen 1.6s cubic-bezier(.77, 0, .18, 1) forwards;
+}
+
+/* Golden center light */
+
+.login-door-light {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: #e8c77b;
+  box-shadow:
+    0 0 20px #e8c77b,
+    0 0 60px #d6a94f,
+    0 0 120px rgba(214, 169, 79, 0.8);
+  animation: doorLight 1.6s ease forwards;
+}
+
+/* Welcome message */
+
+.login-transition-message {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: #f5f1e8;
+  text-align: center;
+  animation: welcomeMessage 1.6s ease forwards;
+}
+
+.login-transition-message svg {
+  color: #e8c77b;
+  filter: drop-shadow(0 0 12px #e8c77b);
+}
+
+.login-transition-message h2 {
+  color: #f5f1e8 !important;
+  font-size: 32px !important;
+}
+
+.login-transition-message p {
+  color: #d0c5ad !important;
+  font-size: 15px !important;
+}
+
+/* Animations */
+
+@keyframes leftDoorOpen {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes rightDoorOpen {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes doorLight {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(0.2);
+  }
+  30% {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(1);
+  }
+}
+
+@keyframes welcomeMessage {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes doorOverlay {
+  0%, 75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes loginCardExit {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+/* =========================================
+   MAILIFYY — PREMIUM CHERRY BLOSSOM LOGIN
+========================================= */
+
+.mailify-login-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+
+  color: #f8f2e6;
+
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(132, 103, 53, 0.13), transparent 48%),
+    radial-gradient(ellipse at 10% 10%, rgba(197, 151, 76, 0.12), transparent 35%),
+    linear-gradient(135deg, #080b12, #10131b 55%, #080b12);
+}
+
+/* Background atmosphere */
+
+.mailify-login-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(218, 177, 100, .12), transparent 25%),
+    radial-gradient(circle at 85% 80%, rgba(218, 177, 100, .10), transparent 30%);
+
+  animation: backgroundGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundGlow {
+  from {
+    opacity: .55;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   LOGIN CARD
+========================================= */
+
+.mailify-login-card {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  max-width: 430px;
+
+  padding: 38px 40px;
+
+  color: #f5f0e5;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(38, 37, 34, .92),
+      rgba(15, 18, 26, .96)
+    );
+
+  border: 1px solid rgba(218, 183, 112, .65);
+  border-radius: 19px;
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, .55),
+    0 0 35px rgba(205, 165, 89, .13),
+    inset 0 1px 0 rgba(255, 255, 255, .12);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  animation: cardAppear 1s ease both;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Logo */
+
+.mailify-login-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.mailify-login-brand img {
+  width: 175px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(218, 183, 112, .25));
+}
+
+/* Heading */
+
+.mailify-login-heading {
+  text-align: center;
+  margin-bottom: 29px;
+}
+
+.login-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 7px 13px;
+  margin-bottom: 19px;
+
+  color: #e4c88c;
+  background: rgba(205, 165, 89, .10);
+
+  border: 1px solid rgba(205, 165, 89, .35);
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.mailify-login-heading h1 {
+  color: #f7f0df !important;
+  font-family: 'Playfair Display', serif;
+  font-size: 36px !important;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.mailify-login-heading h1 span {
+  color: #d9b66f;
+}
+
+.mailify-login-heading p {
+  max-width: 320px;
+  margin: auto;
+  color: #b6b0a3 !important;
+  font-size: 13px !important;
+  line-height: 1.7;
+}
+
+/* Input fields */
+
+.mailify-login-field {
+  margin-bottom: 19px;
+}
+
+.mailify-login-field label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #e9dfca !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mailify-login-input {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-height: 49px;
+  padding: 0 13px;
+
+  color: #d6b777;
+
+  background: rgba(5, 8, 15, .68);
+  border: 1px solid rgba(201, 178, 131, .4);
+  border-radius: 9px;
+
+  transition: .25s ease;
+}
+
+.mailify-login-input:focus-within {
+  border-color: #e1bd72;
+
+  box-shadow:
+    0 0 0 3px rgba(211, 173, 100, .12),
+    0 0 20px rgba(211, 173, 100, .12);
+}
+
+.mailify-login-input input {
+  width: 100%;
+  min-width: 0;
+  height: 47px;
+
+  color: #f6f0e5 !important;
+  background: transparent !important;
+
+  border: none !important;
+  outline: none !important;
+
+  font-size: 14px;
+}
+
+.mailify-login-input input::placeholder {
+  color: #827d73;
+}
+
+.mailify-login-input input:-webkit-autofill,
+.mailify-login-input input:-webkit-autofill:hover,
+.mailify-login-input input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f6f0e5;
+  -webkit-box-shadow: 0 0 0 1000px #11151e inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.mailify-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+
+  color: #b6a88b;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* Login button */
+
+.mailify-login-submit {
+  width: 100%;
+  min-height: 49px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 24px;
+  padding: 12px 18px;
+
+  color: #17130c !important;
+
+  background: linear-gradient(
+    110deg,
+    #f0d99f,
+    #c49a4e,
+    #e5c477
+  );
+
+  border: 1px solid #e7c77e;
+  border-radius: 9px;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 22px rgba(195, 153, 76, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .5);
+
+  transition: .3s ease;
+}
+
+.mailify-login-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 30px rgba(195, 153, 76, .35),
+    0 0 20px rgba(225, 190, 116, .2);
+}
+
+.mailify-login-submit:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+/* Divider */
+
+.mailify-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin: 25px 0;
+
+  color: #a9a08f;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.mailify-login-divider::before,
+.mailify-login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(211, 177, 111, .55),
+    transparent
+  );
+}
+
+/* Google button */
+
+.mailify-google-login {
+  min-height: 48px;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: #f0e8d8 !important;
+  background: rgba(7, 10, 17, .65);
+
+  border: 1px solid rgba(196, 177, 140, .35);
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: .25s ease;
+}
+
+.mailify-google-login:hover {
+  background: rgba(193, 157, 91, .10);
+  border-color: #c9a45e;
+  transform: translateY(-2px);
+}
+
+/* Footer */
+
+.mailify-login-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  margin-top: 27px;
+
+  color: #aaa394;
+  font-size: 12px;
+}
+
+.mailify-login-footer a {
+  color: #e2c17d !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mailify-login-footer a:hover {
+  color: #ffe1a0 !important;
+}
+
+.mailify-login-security {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 24px;
+  padding-top: 18px;
+
+  color: #9f998a;
+  border-top: 1px solid rgba(215, 191, 142, .15);
+
+  font-size: 10px;
+}
+
+/* Error message */
+
+.mailify-login-error {
+  padding: 11px 13px;
+  margin-bottom: 17px;
+
+  color: #ffb5a9;
+  background: rgba(180, 65, 55, .12);
+
+  border: 1px solid rgba(220, 100, 85, .35);
+  border-radius: 8px;
+
+  font-size: 12px;
+}
+
+/* =========================================
+   FALLING 3D GOLDEN LEAVES
+========================================= */
+
+.login-leaves {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-leaf {
+  position: absolute;
+  top: -12%;
+
+  width: 19px;
+  height: 29px;
+
+  background: linear-gradient(
+    135deg,
+    #fff0b5 0%,
+    #d7ad56 35%,
+    #98702e 75%,
+    #f1d28a 100%
+  );
+
+  border-radius: 2px 100% 2px 100%;
+
+  opacity: .85;
+
+  box-shadow:
+    inset 2px 1px 3px rgba(255, 255, 255, .5),
+    2px 5px 9px rgba(0, 0, 0, .35),
+    0 0 8px rgba(226, 185, 103, .18);
+
+  transform-style: preserve-3d;
+
+  animation: fallingLeaf 10s linear infinite;
+}
+
+/* Leaf vein */
+
+.falling-leaf::after {
+  content: "";
+  position: absolute;
+
+  top: 3px;
+  left: 50%;
+
+  width: 1px;
+  height: 75%;
+
+  background: rgba(255, 244, 201, .65);
+
+  transform: rotate(22deg);
+}
+
+/* Different leaf positions and timing */
+
+.leaf-1  { left: 4%;  animation-duration: 11s; animation-delay: -2s; }
+.leaf-2  { left: 12%; animation-duration: 15s; animation-delay: -8s; transform: scale(.7); }
+.leaf-3  { left: 21%; animation-duration: 12s; animation-delay: -4s; }
+.leaf-4  { left: 30%; animation-duration: 17s; animation-delay: -10s; transform: scale(.8); }
+.leaf-5  { left: 39%; animation-duration: 13s; animation-delay: -6s; }
+.leaf-6  { left: 48%; animation-duration: 16s; animation-delay: -12s; transform: scale(.65); }
+.leaf-7  { left: 57%; animation-duration: 12s; animation-delay: -3s; }
+.leaf-8  { left: 66%; animation-duration: 18s; animation-delay: -9s; transform: scale(.8); }
+.leaf-9  { left: 75%; animation-duration: 14s; animation-delay: -5s; }
+.leaf-10 { left: 84%; animation-duration: 11s; animation-delay: -7s; }
+.leaf-11 { left: 94%; animation-duration: 16s; animation-delay: -11s; }
+.leaf-12 { left: 8%;  animation-duration: 19s; animation-delay: -14s; transform: scale(.6); }
+.leaf-13 { left: 25%; animation-duration: 15s; animation-delay: -13s; }
+.leaf-14 { left: 45%; animation-duration: 20s; animation-delay: -15s; transform: scale(.7); }
+.leaf-15 { left: 62%; animation-duration: 13s; animation-delay: -8s; }
+.leaf-16 { left: 79%; animation-duration: 18s; animation-delay: -16s; }
+.leaf-17 { left: 90%; animation-duration: 14s; animation-delay: -10s; transform: scale(.7); }
+.leaf-18 { left: 53%; animation-duration: 17s; animation-delay: -5s; transform: scale(.6); }
+
+@keyframes fallingLeaf {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+
+  25% {
+    transform: translate3d(55px, 25vh, 50px) rotateX(120deg) rotateY(160deg) rotateZ(100deg);
+  }
+
+  50% {
+    transform: translate3d(-45px, 50vh, -30px) rotateX(230deg) rotateY(260deg) rotateZ(210deg);
+  }
+
+  75% {
+    transform: translate3d(65px, 75vh, 40px) rotateX(310deg) rotateY(360deg) rotateZ(300deg);
+  }
+
+  100% {
+    transform: translate3d(-20px, 115vh, 0) rotateX(360deg) rotateY(520deg) rotateZ(450deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE LOGIN
+========================================= */
+
+@media (max-width: 520px) {
+  .mailify-login-page {
+    padding: 22px 14px;
+  }
+
+  .mailify-login-card {
+    max-width: 100%;
+    padding: 30px 22px;
+  }
+
+  .mailify-login-heading h1 {
+    font-size: 30px !important;
+  }
+
+  .mailify-login-brand img {
+    width: 150px;
+  }
+
+  .falling-leaf {
+    width: 14px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-leaf,
+  .mailify-login-card,
+  .mailify-login-page::before {
+    animation: none !important;
+  }
+}
