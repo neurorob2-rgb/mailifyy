@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://mailifyy-backend.vercel.app/api/:path*"
+      "destination": "https://mailifyy-backend.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
