@@ -8,4 +8,12 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      '/api': {
+        target: process.env.VITE_LOCAL_API_URL || 'http://localhost:5001',
+        changeOrigin: true,
+      },
+    },
+  },
 })

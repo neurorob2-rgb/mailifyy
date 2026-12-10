@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import {
   Mail,
   Send,
@@ -36,6 +37,8 @@ const stats = [
 ];
 
 function Dashboard() {
+  const navigate = useNavigate();
+
   return (
     <div className="dashboard">
 
@@ -48,7 +51,11 @@ function Dashboard() {
           </p>
         </div>
 
-        <button className="compose-button">
+        <button
+          type="button"
+          className="compose-button"
+          onClick={() => navigate("/compose")}
+        >
           <PenSquare size={17} />
           Compose Email
         </button>
@@ -101,7 +108,11 @@ function Dashboard() {
             your communication.
           </p>
 
-          <button className="ai-button">
+          <button
+            type="button"
+            className="ai-button"
+            onClick={() => navigate("/compose")}
+          >
             Explore AI Assistant
             <ArrowUpRight size={17} />
           </button>

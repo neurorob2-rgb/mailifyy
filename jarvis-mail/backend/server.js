@@ -2,7 +2,33 @@
 // ENVIRONMENT CONFIGURATION
 // ==========================================
 
-require("dotenv").config();
+const fs = require("fs");
+const path = require("path");
+const dotenv = require("dotenv");
+
+const isVercelCloud =
+  process.env.VERCEL === "1" &&
+  process.env.VERCEL_ENV !== "development";
+
+const isProduction =
+  process.env.NODE_ENV === "production" ||
+  process.env.VERCEL_ENV === "production";
+
+// Only load local development overrides outside production and Vercel cloud runtimes.
+if (!isProduction && !isVercelCloud) {
+  const devLocalEnvPath = path.join(__dirname, ".env.development.local");
+  if (fs.existsSync(devLocalEnvPath)) {
+    dotenv.config({ path: devLocalEnvPath });
+  }
+}
+
+// Load .env only outside Vercel cloud runtimes to fill any missing variables without overwriting.
+if (!isVercelCloud) {
+  const defaultEnvPath = path.join(__dirname, ".env");
+  if (fs.existsSync(defaultEnvPath)) {
+    dotenv.config({ path: defaultEnvPath });
+  }
+}
 
 const express = require("express");
 const cors = require("cors");

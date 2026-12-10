@@ -1,8 +1,10 @@
 import { NavLink, useNavigate } from "react-router-dom";
 
 import {
+  LayoutDashboard,
   Mail,
   Send,
+  FileText,
   Settings,
   ChevronLeft,
   LogOut,
@@ -12,6 +14,11 @@ import API from "../config/api";
 
 const menuItems = [
   {
+    name: "Dashboard",
+    icon: LayoutDashboard,
+    path: "/dashboard",
+  },
+  {
     name: "Compose Email",
     icon: Mail,
     path: "/compose",
@@ -20,6 +27,11 @@ const menuItems = [
     name: "Sent Emails",
     icon: Send,
     path: "/sent",
+  },
+  {
+    name: "Drafts",
+    icon: FileText,
+    path: "/drafts",
   },
 ];
 
